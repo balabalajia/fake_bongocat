@@ -1,0 +1,84 @@
+{
+  "name": "bongo-cat-multiplayer",
+  "version": "1.0.0",
+  "description": "邦戈猫联机应用 - 支持双人桌面互动的可爱猫猫应用",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build-mac": "electron-builder --mac",
+    "build-win": "electron-builder --win",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "electron",
+    "desktop",
+    "bongo-cat",
+    "multiplayer",
+    "animation"
+  ],
+  "author": "BongoCat Developer",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.7.4",
+    "node-global-key-listener": "^0.1.1"
+  },
+  "build": {
+    "appId": "com.bongocat.multiplayer",
+    "productName": "邦戈猫联机版",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "node_modules/node-global-key-listener/bin/",
+        "to": "bin/",
+        "filter": ["**/*"]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.entertainment",
+      "target": "dmg",
+      "extendInfo": {
+        "NSAppleEventsUsageDescription": "邦戈猫需要辅助功能权限来监听全局键盘输入，实现键盘拍打动画效果。",
+        "NSAccessibilityUsageDescription": "邦戈猫需要辅助功能权限来监听全局键盘输入，实现键盘拍打动画效果。"
+      },
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.inherit.plist"
+    },
+    "win": {
+      "target": {
+        "target": "nsis",
+        "arch": ["x64", "ia32"]
+      },
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "邦戈猫联机版",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "menuCategory": "游戏\\娱乐",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "displayLanguageSelector": false,
+      "installerLanguages": ["zh_CN"],
+      "language": "2052",
+      "perMachine": false,
+      "allowElevation": true
+    }
+  }
+}

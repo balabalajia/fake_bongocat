@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邦戈猫联机版</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 邦戈猫主体 -->
+        <div id="bongo-cat" class="bongo-cat">
+            <svg id="cat-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- 猫猫身体 -->
+                <ellipse id="cat-body" cx="100" cy="120" rx="60" ry="40" fill="#FFB366" stroke="#E69138" stroke-width="2"/>
+                
+                <!-- 猫猫头部 -->
+                <circle id="cat-head" cx="100" cy="80" r="45" fill="#FFB366" stroke="#E69138" stroke-width="2"/>
+                
+                <!-- 猫耳朵 -->
+                <polygon id="ear-left" points="70,50 85,25 95,50" fill="#FFB366" stroke="#E69138" stroke-width="2"/>
+                <polygon id="ear-right" points="105,50 115,25 130,50" fill="#FFB366" stroke="#E69138" stroke-width="2"/>
+                
+                <!-- 猫耳朵内部 -->
+                <polygon points="75,45 82,35 88,45" fill="#FF9999"/>
+                <polygon points="112,45 118,35 125,45" fill="#FF9999"/>
+                
+                <!-- 猫眼睛 -->
+                <ellipse id="eye-left" cx="88" cy="75" rx="8" ry="12" fill="#000"/>
+                <ellipse id="eye-right" cx="112" cy="75" rx="8" ry="12" fill="#000"/>
+                
+                <!-- 眼睛高光 -->
+                <ellipse cx="90" cy="72" rx="3" ry="4" fill="#FFF"/>
+                <ellipse cx="114" cy="72" rx="3" ry="4" fill="#FFF"/>
+                
+                <!-- 猫鼻子 -->
+                <polygon points="100,85 95,90 105,90" fill="#FF6B9D"/>
+                
+                <!-- 猫嘴巴 -->
+                <path d="M 100 92 Q 95 95 90 92" stroke="#000" stroke-width="2" fill="none"/>
+                <path d="M 100 92 Q 105 95 110 92" stroke="#000" stroke-width="2" fill="none"/>
+                
+                <!-- 猫胡须 -->
+                <line x1="60" y1="80" x2="75" y2="78" stroke="#000" stroke-width="1.5"/>
+                <line x1="60" y1="85" x2="75" y2="85" stroke="#000" stroke-width="1.5"/>
+                <line x1="125" y1="78" x2="140" y2="80" stroke="#000" stroke-width="1.5"/>
+                <line x1="125" y1="85" x2="140" y2="85" stroke="#000" stroke-width="1.5"/>
+                
+                <!-- 猫爪子 -->
+                <g id="paws">
+                    <ellipse id="paw-left" cx="75" cy="155" rx="12" ry="8" fill="#FFB366" stroke="#E69138" stroke-width="2"/>
+                    <ellipse id="paw-right" cx="125" cy="155" rx="12" ry="8" fill="#FFB366" stroke="#E69138" stroke-width="2"/>
+                </g>
+                
+                <!-- 猫尾巴 -->
+                <path id="cat-tail" d="M 40 120 Q 20 100 25 80 Q 30 60 45 65" stroke="#E69138" stroke-width="8" fill="none" stroke-linecap="round"/>
+            </svg>
+            
+            <!-- 拍打效果 -->
+            <div id="tap-effects"></div>
+        </div>
+        
+        <!-- 对方的猫猫 -->
+        <div id="partner-cat" class="bongo-cat partner-cat" style="display: none;">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- 复制相同的SVG结构，但颜色稍有不同 -->
+                <ellipse cx="100" cy="120" rx="60" ry="40" fill="#B3D9FF" stroke="#7BB3E6" stroke-width="2"/>
+                <circle cx="100" cy="80" r="45" fill="#B3D9FF" stroke="#7BB3E6" stroke-width="2"/>
+                <polygon points="70,50 85,25 95,50" fill="#B3D9FF" stroke="#7BB3E6" stroke-width="2"/>
+                <polygon points="105,50 115,25 130,50" fill="#B3D9FF" stroke="#7BB3E6" stroke-width="2"/>
+                <polygon points="75,45 82,35 88,45" fill="#FFB3E6"/>
+                <polygon points="112,45 118,35 125,45" fill="#FFB3E6"/>
+                <ellipse cx="88" cy="75" rx="8" ry="12" fill="#000"/>
+                <ellipse cx="112" cy="75" rx="8" ry="12" fill="#000"/>
+                <ellipse cx="90" cy="72" rx="3" ry="4" fill="#FFF"/>
+                <ellipse cx="114" cy="72" rx="3" ry="4" fill="#FFF"/>
+                <polygon points="100,85 95,90 105,90" fill="#FF6B9D"/>
+                <path d="M 100 92 Q 95 95 90 92" stroke="#000" stroke-width="2" fill="none"/>
+                <path d="M 100 92 Q 105 95 110 92" stroke="#000" stroke-width="2" fill="none"/>
+                <line x1="60" y1="80" x2="75" y2="78" stroke="#000" stroke-width="1.5"/>
+                <line x1="60" y1="85" x2="75" y2="85" stroke="#000" stroke-width="1.5"/>
+                <line x1="125" y1="78" x2="140" y2="80" stroke="#000" stroke-width="1.5"/>
+                <line x1="125" y1="85" x2="140" y2="85" stroke="#000" stroke-width="1.5"/>
+                <ellipse cx="75" cy="155" rx="12" ry="8" fill="#B3D9FF" stroke="#7BB3E6" stroke-width="2"/>
+                <ellipse cx="125" cy="155" rx="12" ry="8" fill="#B3D9FF" stroke="#7BB3E6" stroke-width="2"/>
+                <path d="M 40 120 Q 20 100 25 80 Q 30 60 45 65" stroke="#7BB3E6" stroke-width="8" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+        
+        <!-- 自己的计数器显示 -->
+        <div id="my-counter-display" class="counter-display">
+            <div class="counter-item">
+                <span id="my-counter" class="counter-value">0</span>
+                <div id="my-cat-name" class="cat-name cat-name-display">我的猫猫</div>
+            </div>
+        </div>
+        
+        <!-- 对方的计数器显示 -->
+        <div id="partner-counter-display" class="counter-display partner-counter-display" style="display: none;">
+            <div class="counter-item">
+                <span id="partner-counter" class="counter-value">0</span>
+                <button id="partner-cat-name" class="cat-name cat-name-button">对方猫猫</button>
+            </div>
+        </div>
+        
+        <!-- 连接状态指示器 -->
+        <div id="connection-status" class="status-indicator">
+            <span class="status-icon">📱</span>
+            <span class="status-text">单机模式</span>
+        </div>
+        
+        <!-- 菜单按钮 -->
+        <div id="menu-button" class="menu-button" title="打开菜单">
+            <span class="menu-icon">☰</span>
+        </div>
+        
+        <!-- 右键菜单 -->
+        <div id="context-menu" class="context-menu" style="display: none;">
+            <div class="menu-item" data-action="cat-name">🐱 猫猫名字</div>
+            <div class="menu-separator"></div>
+            <div class="menu-item" data-action="size">
+                <span>🔍 尺寸调整</span>
+                <div class="submenu">
+                    <div class="menu-item" data-action="size-mini">迷你 (100×100)</div>
+                    <div class="menu-item" data-action="size-normal">正常 (200×200)</div>
+                    <div class="menu-item" data-action="size-large">超大 (300×300)</div>
+                </div>
+            </div>
+            <div class="menu-item" data-action="connection">
+                <span>🌐 调试与连接</span>
+                <div class="submenu">
+                    <div class="menu-item" data-action="mode-local">📱 单机调试</div>
+                    <div class="menu-item" data-action="mode-cloud">☁️ 云服务器连接</div>
+                </div>
+            </div>
+            <div class="menu-item" data-action="settings">
+                <span>⚙️ 设置</span>
+                <div class="submenu">
+                    <div class="menu-item" data-action="view-stats">📊 查看统计</div>
+                    <div class="menu-item" data-action="toggle-top">📌 始终置顶</div>
+                    <div class="menu-item" data-action="opacity">🔆 透明度调节</div>
+                    <div class="menu-item" data-action="clear-cache">🗑️ 清空缓存</div>
+                    <div class="menu-item" data-action="debug-panel">🐛 调试信息</div>
+                </div>
+            </div>
+            <div class="menu-separator"></div>
+            <div class="menu-item" data-action="quit">❌ 退出</div>
+        </div>
+        
+        <!-- 连接对话框 -->
+        <div id="connection-dialog" class="dialog" style="display: none;">
+            <div class="dialog-content">
+                <h3 id="dialog-title">连接设置</h3>
+                <div class="dialog-body">
+                    <label for="server-input">服务器地址:</label>
+                    <input type="text" id="server-input" placeholder="例: 192.168.1.100:12345">
+                    <div class="dialog-buttons">
+                        <button id="connect-btn">连接</button>
+                        <button id="cancel-btn">取消</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 猫猫名字设置对话框 -->
+        <div id="cat-name-dialog" class="dialog" style="display: none;">
+            <div class="dialog-content">
+                <h3>设置猫猫名字</h3>
+                <div class="dialog-body">
+                    <label for="cat-name-input">猫猫名字:</label>
+                    <input type="text" id="cat-name-input" placeholder="输入你的猫猫名字" maxlength="20">
+                    <div class="dialog-buttons">
+                        <button id="save-cat-name-btn">保存</button>
+                        <button id="cancel-cat-name-btn">取消</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 用户选择对话框 -->
+        <div id="user-select-dialog" class="dialog user-select-dialog" style="display: block;">
+            <div class="dialog-content user-select-content">
+                <h3 class="user-select-title">选择用户身份</h3>
+                <div class="dialog-body">
+                    <p class="user-select-desc">请选择一个用户身份来开始使用邦戈猫：</p>
+                    <div class="user-select-buttons">
+                        <button id="select-user-aa" class="user-select-btn" data-user-id="aa">
+                            <span class="user-icon">🐱</span>
+                            <span class="user-label">用户 AA</span>
+                        </button>
+                        <button id="select-user-bb" class="user-select-btn" data-user-id="bb">
+                            <span class="user-icon">🐾</span>
+                            <span class="user-label">用户 BB</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 通知提示 -->
+        <div id="notification" class="notification" style="display: none;">
+            <span id="notification-text"></span>
+        </div>
+    </div>
+    
+    <script src="frontend-logger.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>
